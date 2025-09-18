@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Desejo das Cartas — Jogo Adulto para Casais (PWA)</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#121212" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23111111%22/></svg>">
+</head>
+<body>
+
+  <div id="welcomeScreen" class="setup-screen active"><div class="welcome-container"><div class="logo-container"><h1 class="game-title">💜 Desejo das Cartas</h1><p class="game-subtitle">Jogo Adulto para Casais</p></div><div class="welcome-content"><p class="seductive-phrase">"Preparem-se para uma noite de descobertas íntimas e prazeres inesquecíveis..."</p><button id="startGameBtn" class="btn primary"><span>🔥 Iniciar Jogo</span></button></div></div></div>
+  <div id="boardSizeScreen" class="setup-screen"><div class="setup-container"><h2>Escolha a Intensidade da Experiência</h2><p class="setup-subtitle">Quanto mais casas, mais tempo de prazer...</p><div class="board-options"><div class="board-option" data-size="30"><div class="board-preview board-30"></div><h3>30 Casas</h3><p>Rápido e Intenso</p><span class="duration">~20 min</span></div><div class="board-option" data-size="60"><div class="board-preview board-60"></div><h3>60 Casas</h3><p>Equilibrio Perfeito</p><span class="duration">~40 min</span></div><div class="board-option" data-size="80"><div class="board-preview board-80"></div><h3>80 Casas</h3><p>Noite Completa</p><span class="duration">~60 min</span></div></div><button id="confirmBoardBtn" class="btn primary" disabled>Confirmar Escolha</button></div></div>
+  <div id="maleSetupScreen" class="setup-screen"><div class="setup-container"><h2>👨 Configuração do Parceiro</h2><p class="setup-subtitle">Personalize sua experiência...</p><div class="player-setup"><div class="input-group"><label for="maleName">Nome ou Apelido:</label><input type="text" id="maleName" placeholder="Como ela te chama?" maxlength="20"></div><div class="challenges-section"><h3>Seus Mini Desafios Secretos</h3><p class="challenges-hint">Crie desafios que só você saberá quando cairá neles...</p><div id="maleChallenges"></div><button id="addMaleChallengeBtn" class="btn ghost">+ Adicionar Desafio</button></div></div><button id="confirmMaleBtn" class="btn primary">Próximo → 👩</button></div></div>
+  <div id="femaleSetupScreen" class="setup-screen"><div class="setup-container"><h2>👩 Configuração da Parceira</h2><p class="setup-subtitle">Sua vez de personalizar...</p><div class="player-setup"><div class="input-group"><label for="femaleName">Nome ou Apelido:</label><input type="text" id="femaleName" placeholder="Como ele te chama?" maxlength="100"></div><div class="challenges-section"><h3>Seus Mini Desafios Secretos</h3><p class="challenges-hint">Crie desafios que só você saberá quando cairá neles...</p><div id="femaleChallenges"></div><button id="addFemaleChallengeBtn" class="btn ghost">+ Adicionar Desafio</button></div></div><button id="confirmFemaleBtn" class="btn primary">Começar o Jogo 🔥</button></div></div>
+  <div id="gameStartScreen" class="setup-screen"><div class="game-start-container"><h2>Tudo Pronto para o Prazer!</h2><div class="players-preview"><div class="player-preview"><span class="player-emoji">👨</span><span id="maleNamePreview" class="player-name">Jogador</span></div><div class="vs-divider">💘</div><div class="player-preview"><span class="player-emoji">👩</span><span id="femaleNamePreview" class="player-name">Jogadora</span></div></div><div class="seductive-message"><p>"O tabuleiro está preparado, as cartas estão embaralhadas..."</p><p><strong>"Que comecem os jogos da sedução!"</strong></p></div><button id="enterGameBtn" class="btn primary pulse">🎲 Entrar no Jogo</button></div></div>
+
+  <div id="gameScreen" class="game-container">
+    <header class="topbar">
+      <div class="title">
+        <div class="logo">🔥</div>
+        <div><h1>Desejo das Cartas</h1><small>Jogo Adulto para Casais — PWA</small></div>
+      </div>
+      <div class="controls">
+        <button id="newGameBtn" class="btn ghost">Novo Jogo</button>
+        <button id="menuToggle" class="btn ghost menu-toggle">☰</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <aside class="left-panel" id="leftPanel">
+        <div class="players card"><h3>Jogadores</h3><div id="playersList"></div></div>
+        <div class="wallet card">
+          <h3>Carteira Misteriosa 🔒</h3>
+          <div class="wallet-visual">
+            <div class="mystery-wallet"><div class="wallet-icon">💼</div><div class="lock-icon">🔒</div></div>
+            <div class="wallet-info">
+              <div class="wallet-count" id="walletCount">0</div>
+              <div class="wallet-label">Cartas guardadas</div>
+              <button id="viewWalletBtn" class="btn ghost btn-small" disabled>Ver</button>
+            </div>
+          </div>
+          <div class="wallet-description">As cartas roxas só são reveladas no final do jogo!</div>
+        </div>
+        <div class="legend card">
+          <h3>Legenda</h3>
+          <ul>
+            <li><span class="chip neutral">◻️</span> Neutras</li><li><span class="chip purple">🔥</span> Super Picante (guardadas)</li><li><span class="chip blue">💞</span> Intimidade</li><li><span class="chip green">🎲</span> Sensual Leve</li><li><span class="chip orange">🌶️</span> Picante</li><li><span class="chip mini">🎯</span> Mini Desafio</li><li><span class="chip adv">➡️</span> Avançar +3</li><li><span class="chip back">⬅️</span> Retroceder -2</li>
+          </ul>
+        </div>
+        <div class="instructions card">
+          <h3>Como jogar</h3>
+          <ol>
+            <li>Cada jogador insere seus mini desafios pessoais.</li><li>Toque no <strong>Dado 3D</strong> para mover.</li><li>🔥 (roxa) → carta vai para carteira misteriosa (guardada).</li><li>Outras cartas → cumpra ou passe a vez.</li><li>Ao chegar no fim → abra a carteira misteriosa!</li>
+          </ol>
+        </div>
+      </aside>
+
+      <section class="board-area">
+        <div class="board card" id="board"></div>
+        <div class="game-controls">
+          <div class="dice-container">
+            <div id="dice3D" class="dice-3d">
+              <div class="dice-face front">⚀</div><div class="dice-face back">⚁</div><div class="dice-face right">⚂</div><div class="dice-face left">⚃</div><div class="dice-face top">⚄</div><div class="dice-face bottom">⚅</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="walletPopup" class="popup hidden" aria-hidden="true">
+    <div class="popup-inner" style="max-width:800px;">
+      <div class="popup-header">
+        <h3>🔓 Carteira Misteriosa Aberta</h3>
+        <button class="btn ghost" onclick="hidePopup('walletPopup')">Fechar</button>
+      </div>
+      <div id="walletList" class="wallet-grid"></div>
+      <div class="popup-actions">
+        <button id="openSecretWalletBtn" class="btn ghost" style="display: none;">Ver Todas as Cartas 🔥</button>
+        <button id="openAllPurple" class="btn primary">Revelar Todas as Cartas</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="secretWalletPopup" class="popup hidden" aria-hidden="true">
+    <div class="popup-inner" style="max-width:800px;">
+      <div class="popup-header">
+        <h3>🤫 Carteira Secreta (Bônus)</h3>
+        <button class="btn ghost" onclick="hidePopup('secretWalletPopup')">Fechar</button>
+      </div>
+      <div id="secretWalletList" class="wallet-grid"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').then(() => {
+        console.log('Service Worker registrado');
+      }).catch((err) => console.warn('SW erro:', err));
+    }
+  </script>
+</body>
+</html>

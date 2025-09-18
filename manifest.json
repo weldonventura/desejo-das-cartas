@@ -1,0 +1,16 @@
+{
+  "name": "Desejo das Cartas — Jogo Adulto para Casais",
+  "short_name": "Desejo das Cartas",
+  "description": "Jogo adulto para casais: tabuleiro interativo com cartas para intimidade profunda e muito prazer. PWA offline-ready.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f0f10",
+  "theme_color": "#a35bd8",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PGRlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNhMzViZDgiLz48dGV4dCB4PSI1MCIgeT0iNjAiIGZvbnQtc2l6ZT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkqU8L3RleHQ+PC9kZWZzPjwvc3ZnPg==",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
